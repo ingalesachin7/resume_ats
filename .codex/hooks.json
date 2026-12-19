@@ -1,0 +1,7 @@
+{
+  "description": "Local PHP quality checks without network access.",
+  "hooks": {
+    "SessionStart": [{"matcher":"startup|resume","hooks":[{"type":"command","command":"php .codex/hooks/session.php","timeout":10,"statusMessage":"Loading PHP project conventions"}]}],
+    "Stop": [{"hooks":[{"type":"command","command":"php .codex/hooks/quality.php","timeout":60,"statusMessage":"Checking PHP syntax and offline tests"}]}]
+  }
+}
